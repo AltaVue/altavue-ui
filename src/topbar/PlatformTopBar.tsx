@@ -17,6 +17,7 @@ import { ReportsMenu } from './ReportsMenu'
 import { SearchBox } from './SearchBox'
 import { MODULE_BRANDS, isPlatformModuleKey } from './modules'
 import { TOPBAR_CSS } from './styles'
+import { THEME_CSS } from '../theme/styles'
 import { ribbonOffsetForHost } from './env'
 import type { PlatformTopBarProps } from './types'
 
@@ -35,6 +36,8 @@ export function PlatformTopBar(props: PlatformTopBarProps) {
 
   return (
     <>
+      {/* AO-2321: the platform theme variables and glass classes, then the bar's own styles. */}
+      <style>{THEME_CSS}</style>
       <style>{TOPBAR_CSS}</style>
       <header className="avtb-bar" data-altavue-topbar="v1" style={{ top }}>
         <div className="avtb-brand">

@@ -418,3 +418,41 @@ Change it here, tag a new version, and move **all eight apps up together**
 app. Links: module links follow the host the page is on (dev / staging /
 production, altavue-app.com or comet-app.com); the Portal is always production
 (AO-1918). Tests: `npm test` (`src/topbar/topbar.test.ts`, `bin/verify.test.mjs`).
+
+## The glass look — `@comet/ui/theme` (AO-2321, v0.6.0)
+
+One central set of theme variables (`src/theme/styles.ts`, `THEME_CSS`) holds
+every colour, glow, border and shadow the glass look uses. `PlatformTopBar`
+renders it, so every signed-in page in all eight apps has it without any app
+loading it separately.
+
+**Light and dark.** The variables come in a light set (`:root` and
+`html[data-av-theme="light"]`) and an empty, clearly marked dark set
+(`html[data-av-theme="dark"]`). Switching themes later means filling in the
+dark set and setting `data-av-theme` on `<html>`; no component changes. The
+attribute is `data-av-theme` because Estimation already uses `data-theme` for
+its own screens. The sidebar, top bar and search are dark glass in both themes
+(the "chrome" block). Brand gold is the same in both.
+
+**Classes apps use** (styles come from `THEME_CSS`; button, chip and panel
+classes sit in Tailwind's `components` layer so a one-off utility on a single
+element still wins):
+
+- `av-btn` plus one of `av-btn-primary` (gold glass), `av-btn-secondary`
+  (clear glass), `av-btn-dark` (on dark areas), `av-btn-danger` (red glass),
+  `av-btn-danger-quiet` (clear glass, red text); sizes `av-btn-sm`,
+  `av-btn-xs`, `av-btn-lg`, `av-btn-icon`. `glassButton(variant, size)` builds
+  the string.
+- `av-chip`, selected with `data-selected="true"` or `aria-pressed="true"`.
+- `av-filter-panel`, `av-page-wash`.
+
+**Sidebar.** Put `<SidebarPill activeKey={pathname} />` as the first child of
+the menu container and mark the current item `data-active="true"` (with
+`aria-current="page"`). The pill slides to the marked item, follows collapse,
+resize, fonts and scrolling, and never slides on a page load or with reduced
+motion. The sidebar glows are background layers of `.comet-sidebar`, so they
+can never block a click.
+
+**Fallbacks.** Under 768px, with reduced transparency, or without backdrop-blur
+support, the frosted pieces switch to solid fills (no blur). With reduced
+motion there is no slide, hover movement or light sweep.
