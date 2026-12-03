@@ -419,7 +419,7 @@ app. Links: module links follow the host the page is on (dev / staging /
 production, altavue-app.com or comet-app.com); the Portal is always production
 (AO-1918). Tests: `npm test` (`src/topbar/topbar.test.ts`, `bin/verify.test.mjs`).
 
-## The glass look — `@comet/ui/theme` (AO-2321, v0.6.0)
+## The glass look — `@comet/ui/theme` (AO-2321, v0.6.0; palette v0.6.1)
 
 One central set of theme variables (`src/theme/styles.ts`, `THEME_CSS`) holds
 every colour, glow, border and shadow the glass look uses. `PlatformTopBar`
@@ -456,3 +456,23 @@ can never block a click.
 **Fallbacks.** Under 768px, with reduced transparency, or without backdrop-blur
 support, the frosted pieces switch to solid fills (no blur). With reduced
 motion there is no slide, hover movement or light sweep.
+
+### v0.6.1 — Arctic Ice + Champagne Gold (AO-2321 part 2, AO-2325 step 1)
+
+The theme variables move from Saber navy #0A1628 and gold #C9A84C to the
+approved palette: navy #0B2A3D, darker blue #104E6F, blue #1E7EA0, bright
+#4DB6D6, tints #A9E4F7 / #E6F8FF, gold #D1A450, gold hover #A66B2E, soft gold
+#F2D7A4, cream #FFF5E1, text-only browns #5C3311 / #2E1A05, orange warning
+#C2410C. The in-between shades, the colour rules, the contrast ratios and the
+proposed dark-theme values are written at the top of `src/theme/styles.ts`.
+
+New variables apps may use: `--av-blue-deep`, `--av-blue`, `--av-blue-bright`,
+`--av-blue-tint`, `--av-blue-tint-soft`, `--av-gold-hover`, `--av-cream`,
+`--av-gold-text`, `--av-gold-text-strong`, `--av-warning`, `--av-warning-tint`,
+`--av-warning-text`, `--av-focus-ring`, `--av-surface-tint`, `--av-backdrop`
+(drawer and pop-up backdrop), `--av-sidebar-bg`.
+
+Also in v0.6.1: the sidebar fill comes from `--av-sidebar-bg` (overrides each
+app's typed navy), the keyboard focus ring on light pages is #A66B2E (the gold
+ring was 2.3:1), the top bar fits a phone screen (brand column drops to the
+logo under 641px), and the unit dropdown reads the theme colours.

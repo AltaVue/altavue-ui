@@ -14,6 +14,34 @@
 // in the "chrome" block and are not repeated in the dark set. Brand gold is the
 // same in both themes.
 //
+// PALETTE (AO-2321 part 2, v0.6.1; approved by Michael 2 Dec 2026, full mapping
+// and rules in Jira AO-2325): Arctic Ice blue + Champagne Gold replace the old
+// Saber navy #0A1628 and gold #C9A84C.
+//
+//   Arctic Ice     #0B2A3D navy (sidebar, top bar, main text)
+//                  #104E6F darker blue (headers, hover on dark, solid pill fallback)
+//                  #1E7EA0 blue (links, info, glows)   #4DB6D6 bright highlight on dark
+//                  #A9E4F7 / #E6F8FF light blue tints (selected rows, chips, tinted panels)
+//   Champagne Gold #D1A450 gold (primary buttons, brand)   #A66B2E hover / pressed
+//                  #F2D7A4 soft gold (glows, pill border)   #FFF5E1 cream tint
+//                  #5C3311 / #2E1A05 browns: TEXT ONLY, never a background
+//
+// Colour rules (AO-2325):
+//   - Never #D1A450 text on white (2.3:1). Gold text on white is #5C3311
+//     (10.8:1); #A66B2E only for large or bold text (4.4:1).
+//   - Page background stays near-white; #E6F8FF is for tinted panels only.
+//   - Red stays red for delete. Warning is clearly orange (#C2410C), never gold.
+//   - Keyboard focus ring: #A66B2E on light pages (4.4:1 against white; the old
+//     gold ring was 2.3:1, below the 3:1 a focus ring needs), soft gold on the
+//     dark chrome (10.6:1).
+//
+// Contrast checked 2 Dec 2026 (WCAG; text needs 4.5:1, icons and rings 3:1):
+//   white on sidebar 14.9 | muted menu text on sidebar 7.7 | selected icon 10.6
+//   gold "VUE" on top bar 5.8 | search placeholder 4.7 | typed search text 10.8
+//   navy on gold button 8.6 (top) / 6.3 (bottom) | navy on clear glass 14.9
+//   page text 14.2 | muted page text 6.1 | white on #1E7EA0 4.6 | white on #104E6F 9.0
+//   navy on #E6F8FF 13.6 | navy on cream 13.7 | white on warning 5.2 | white on red 5.2
+//
 // Ships as plain CSS inside the package for the same reason as the top bar: an
 // app's Tailwind build only scans the app's own files. PlatformTopBar renders
 // it, and every signed-in page in all eight apps renders PlatformTopBar.
@@ -28,41 +56,57 @@ export const THEME_CSS = `
 /* ===== Theme variables ===================================================== */
 :root,
 html[data-av-theme="light"] {
-  /* brand (identical in both themes) */
-  --av-navy: #0a1628;
-  --av-gold: #c9a84c;
-  --av-gold-soft: #f0cd78;
-  --av-blue-glow: #2257e6;
+  /* brand (identical in both themes) — Arctic Ice + Champagne Gold */
+  --av-navy: #0b2a3d;
+  --av-blue-deep: #104e6f;
+  --av-blue: #1e7ea0;
+  --av-blue-bright: #4db6d6;
+  --av-blue-tint: #a9e4f7;
+  --av-blue-tint-soft: #e6f8ff;
+  --av-gold: #d1a450;
+  --av-gold-hover: #a66b2e;
+  --av-gold-soft: #f2d7a4;
+  --av-cream: #fff5e1;
+  --av-gold-text: #5c3311;
+  --av-gold-text-strong: #2e1a05;
+  --av-blue-glow: #1e7ea0;
+  --av-warning: #c2410c;
+  --av-warning-tint: #ffedd5;
+  --av-warning-text: #9a3412;
+  --av-focus-ring: #a66b2e;
 
   /* page */
-  --av-page-bg: #f7f9fd;
-  --av-page-text: #0a1628;
-  --av-page-text-muted: #51607e;
+  --av-page-bg: #f6fafc;
+  --av-page-text: #0b2a3d;
+  --av-page-text-muted: #4a6274;
   --av-surface-strong: #ffffff;
-  --av-wash-gold: rgba(201, 168, 76, 0.16);
-  --av-wash-blue: rgba(34, 87, 230, 0.12);
+  --av-surface-tint: #e6f8ff;
+  --av-wash-gold: rgba(209, 164, 80, 0.16);
+  --av-wash-blue: rgba(30, 126, 160, 0.12);
+  --av-backdrop: rgba(11, 42, 61, 0.45);
 
   /* clear glass (secondary buttons) */
   --av-glass-fill-top: rgba(255, 255, 255, 0.80);
   --av-glass-fill-bottom: rgba(255, 255, 255, 0.50);
-  --av-glass-border: rgba(10, 20, 40, 0.12);
-  --av-glass-border-hover: rgba(201, 168, 76, 0.55);
-  --av-glass-shadow: 0 4px 14px rgba(10, 20, 40, 0.08);
-  --av-glass-shadow-hover: 0 6px 18px rgba(10, 20, 40, 0.10), 0 0 0 3px rgba(201, 168, 76, 0.12);
+  --av-glass-border: rgba(11, 42, 61, 0.12);
+  --av-glass-border-hover: rgba(209, 164, 80, 0.60);
+  --av-glass-shadow: 0 4px 14px rgba(11, 42, 61, 0.08);
+  --av-glass-shadow-hover: 0 6px 18px rgba(11, 42, 61, 0.10), 0 0 0 3px rgba(209, 164, 80, 0.14);
   --av-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --av-glass-text: #0a1628;
+  --av-glass-text: #0b2a3d;
   --av-glass-fallback: #ffffff;
 
   /* gold glass (primary buttons, selected chips) */
-  --av-gold-glass-top: rgba(236, 196, 88, 0.96);
-  --av-gold-glass-bottom: rgba(196, 152, 42, 0.90);
+  --av-gold-glass-top: rgba(227, 190, 116, 0.96);
+  --av-gold-glass-bottom: rgba(201, 154, 72, 0.92);
+  --av-gold-glass-pressed: rgba(184, 132, 60, 0.94);
   --av-gold-glass-border: rgba(255, 255, 255, 0.55);
-  --av-gold-glass-shadow: 0 8px 18px rgba(201, 168, 76, 0.35);
-  --av-gold-glass-shadow-hover: 0 10px 24px rgba(201, 168, 76, 0.45), 0 0 0 3px rgba(240, 205, 120, 0.25);
+  --av-gold-glass-shadow: 0 8px 18px rgba(209, 164, 80, 0.35);
+  --av-gold-glass-shadow-hover: 0 10px 24px rgba(209, 164, 80, 0.45), 0 0 0 3px rgba(242, 215, 164, 0.30);
   --av-gold-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  --av-gold-glass-text: #0a1628;
+  --av-gold-glass-text: #0b2a3d;
 
-  /* red glass (delete, remove) */
+  /* red glass (delete, remove) — red stays red */
   --av-danger-top: rgba(232, 76, 76, 0.96);
   --av-danger-bottom: rgba(196, 36, 36, 0.92);
   --av-danger-border: rgba(255, 255, 255, 0.45);
@@ -76,49 +120,63 @@ html[data-av-theme="light"] {
   /* light frosted panels and filter chips */
   --av-panel-fill: rgba(255, 255, 255, 0.62);
   --av-panel-border: rgba(255, 255, 255, 0.90);
-  --av-panel-shadow: 0 8px 28px rgba(10, 20, 40, 0.07);
+  --av-panel-shadow: 0 8px 28px rgba(11, 42, 61, 0.07);
   --av-chip-fill: rgba(255, 255, 255, 0.70);
-  --av-chip-border: rgba(10, 20, 40, 0.10);
+  --av-chip-border: rgba(11, 42, 61, 0.10);
   --av-chip-highlight: inset 0 1px 0 #ffffff;
-  --av-chip-text: #0a1628;
+  --av-chip-text: #0b2a3d;
 
   /* light sweep across a button on hover */
   --av-sweep: rgba(255, 255, 255, 0.45);
 }
 
-/* Dark theme — intentionally empty until the light/dark theme story (Epic AO-796).
-   Expected to change: --av-page-*, --av-surface-strong, --av-wash-*, --av-glass-*,
-   --av-panel-*, --av-chip-* and the shadow strengths. Brand gold stays the same.
-   The sidebar and top bar ("chrome" block below) are already dark in both themes. */
+/* Dark theme — intentionally empty until the light/dark theme story (AO-800,
+   Epic AO-796). Nothing sets data-av-theme="dark" yet.
+   Worked out 2 Dec 2026 from the approved palette, to use when it is filled in
+   (recorded here, not switched on):
+     --av-page-bg #061923 (deeper than the sidebar, so the chrome still reads as a frame)
+     --av-surface-strong #0b2a3d   raised panels #0f3a52   tinted panels #104e6f
+     --av-page-text #e6f8ff   --av-page-text-muted #a3bfcc
+     --av-glass-fill-top rgba(255,255,255,0.10)  --av-glass-fill-bottom rgba(255,255,255,0.04)
+     --av-glass-border rgba(169,228,247,0.16)   --av-glass-text #e6f8ff
+     --av-chip-fill rgba(255,255,255,0.06)  --av-chip-text #e6f8ff
+     --av-wash-gold rgba(209,164,80,0.10)  --av-wash-blue rgba(77,182,214,0.10)
+     --av-backdrop rgba(2,10,16,0.60)   --av-focus-ring #f2d7a4
+     shadows: same shapes, rgba(0,0,0,0.35-0.45) instead of navy at 0.07-0.10
+   Brand gold, the gold buttons and red stay the same. */
 html[data-av-theme="dark"] {
 }
 
 /* Chrome: sidebar, top bar and search. Dark glass in every theme. */
 :root {
+  --av-sidebar-bg: #0b2a3d;
   --av-on-dark: #ffffff;
-  --av-on-dark-muted: #98a8c8;
-  --av-on-dark-placeholder: #8fa0c4;
+  --av-on-dark-muted: #a3bfcc;
+  --av-on-dark-placeholder: #8fb0c0;
   --av-dark-glass-fill: rgba(255, 255, 255, 0.08);
+  --av-dark-glass-fill-hover: rgba(255, 255, 255, 0.14);
   --av-dark-glass-border: rgba(255, 255, 255, 0.18);
+  --av-dark-divider: rgba(255, 255, 255, 0.10);
+  --av-dark-focus-ring: #f2d7a4;
 
-  --av-topbar-top: rgba(14, 28, 56, 0.86);
-  --av-topbar-bottom: rgba(10, 20, 40, 0.78);
+  --av-topbar-top: rgba(16, 52, 74, 0.86);
+  --av-topbar-bottom: rgba(11, 42, 61, 0.80);
   --av-topbar-border: rgba(255, 255, 255, 0.10);
-  --av-topbar-shadow: 0 8px 24px rgba(10, 20, 40, 0.18);
+  --av-topbar-shadow: 0 8px 24px rgba(11, 42, 61, 0.18);
   --av-topbar-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  --av-topbar-fallback: rgba(10, 20, 40, 0.95);
-  --av-topbar-glow-blue: rgba(34, 87, 230, 0.35);
-  --av-topbar-glow-gold: rgba(201, 168, 76, 0.22);
+  --av-topbar-fallback: rgba(11, 42, 61, 0.96);
+  --av-topbar-glow-blue: rgba(77, 182, 214, 0.28);
+  --av-topbar-glow-gold: rgba(209, 164, 80, 0.22);
 
-  --av-sidebar-glow-blue: rgba(34, 87, 230, 0.55);
-  --av-sidebar-glow-gold: rgba(201, 168, 76, 0.30);
+  --av-sidebar-glow-blue: rgba(30, 126, 160, 0.55);
+  --av-sidebar-glow-gold: rgba(209, 164, 80, 0.28);
 
   --av-pill-top: rgba(255, 255, 255, 0.16);
   --av-pill-bottom: rgba(255, 255, 255, 0.05);
-  --av-pill-border: rgba(240, 205, 120, 0.45);
-  --av-pill-glow: 0 0 20px rgba(201, 168, 76, 0.35);
+  --av-pill-border: rgba(242, 215, 164, 0.50);
+  --av-pill-glow: 0 0 20px rgba(209, 164, 80, 0.35);
   --av-pill-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.32);
-  --av-pill-fallback: rgba(30, 50, 100, 0.85);
+  --av-pill-fallback: rgba(16, 78, 111, 0.90);
   --av-pill-ease: cubic-bezier(0.3, 1.25, 0.5, 1);
   --av-pill-duration: 0.42s;
 
@@ -127,18 +185,24 @@ html[data-av-theme="dark"] {
   --av-search-fallback: rgba(255, 255, 255, 0.12);
   --av-search-border: rgba(255, 255, 255, 0.18);
   --av-search-border-hover: rgba(255, 255, 255, 0.30);
-  --av-search-border-focus: rgba(240, 205, 120, 0.75);
-  --av-search-ring: 0 0 0 3px rgba(240, 205, 120, 0.20);
-  --av-search-glow: 0 0 24px rgba(201, 168, 76, 0.40);
+  --av-search-border-focus: rgba(242, 215, 164, 0.80);
+  --av-search-ring: 0 0 0 3px rgba(242, 215, 164, 0.22);
+  --av-search-glow: 0 0 24px rgba(209, 164, 80, 0.40);
   --av-search-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
   --av-gold-circle-border: rgba(255, 255, 255, 0.35);
-  --av-gold-circle-glow: 0 0 16px rgba(201, 168, 76, 0.45);
+  --av-gold-circle-glow: 0 0 16px rgba(209, 164, 80, 0.45);
+  --av-gold-circle-glow-hover: 0 0 22px rgba(209, 164, 80, 0.60);
 }
 
 /* ===== Sidebar (all eight modules) ========================================= */
 /* The two soft glows are painted as background layers of the sidebar itself, so
    nothing sits on top of the menu and nothing can block a click. */
+/* The sidebar's own fill comes from the theme (v0.6.1). Each app still types its
+   old navy inline on the sidebar (#0a1628; Estimation #0a0f1a; Agile and Time a
+   token), so this rule needs !important to win over an inline style. Chrome is
+   not something a page restyles, and AO-2325 removes the typed colours later. */
+html .comet-sidebar { background-color: var(--av-sidebar-bg) !important; }
 .comet-sidebar {
   background-image:
     radial-gradient(240px circle at 12% 6%, var(--av-sidebar-glow-blue), transparent 70%),
@@ -223,7 +287,7 @@ html .comet-sidebar .comet-nav-link[data-active="true"] svg { color: var(--av-go
   .av-btn:hover::after { transform: translateX(120%); transition: transform 0.7s ease; }
   .av-btn:hover { transform: translateY(-1px); }
   .av-btn:active { transform: translateY(0); }
-  .av-btn:focus-visible { outline: 2px solid var(--av-gold); outline-offset: 2px; }
+  .av-btn:focus-visible { outline: 2px solid var(--av-focus-ring); outline-offset: 2px; }
 
   .av-btn-sm { height: 32px; padding: 0 12px; border-radius: 10px; font-size: 13px; gap: 6px; }
   .av-btn-xs { height: 26px; padding: 0 9px; border-radius: 8px; font-size: 12px; gap: 4px; }
@@ -240,6 +304,9 @@ html .comet-sidebar .comet-nav-link[data-active="true"] svg { color: var(--av-go
     box-shadow: var(--av-gold-glass-shadow), var(--av-gold-glass-highlight);
   }
   .av-btn-primary:hover { box-shadow: var(--av-gold-glass-shadow-hover), var(--av-gold-glass-highlight); }
+  .av-btn-primary:active { background: linear-gradient(180deg, var(--av-gold-glass-bottom) 0%, var(--av-gold-glass-pressed) 100%); }
+  /* on the dark chrome the light-page ring would be too dark: soft gold instead */
+  .av-btn-dark:focus-visible { outline-color: var(--av-dark-focus-ring); }
 
   /* Secondary — clear glass */
   .av-btn-secondary {
@@ -314,7 +381,7 @@ html .comet-sidebar .comet-nav-link[data-active="true"] svg { color: var(--av-go
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
   }
   .av-chip:hover { border-color: var(--av-glass-border-hover); }
-  .av-chip:focus-visible { outline: 2px solid var(--av-gold); outline-offset: 2px; }
+  .av-chip:focus-visible { outline: 2px solid var(--av-focus-ring); outline-offset: 2px; }
   .av-chip[data-selected="true"],
   .av-chip[aria-pressed="true"],
   .av-chip[aria-selected="true"] {

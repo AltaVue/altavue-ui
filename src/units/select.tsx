@@ -42,8 +42,11 @@ import {
   type UnitUseKind,
 } from './units'
 
-const NAVY = '#0a1628'
-const GOLD = '#c9a84c'
+// Colours read the shared theme (@comet/ui/theme, rendered by the top bar on every
+// signed-in page); the value after the comma is used only if the theme is missing.
+const NAVY = 'var(--av-navy,#0b2a3d)'
+const GOLD = 'var(--av-gold,#d1a450)'
+const FOCUS = 'var(--av-focus-ring,#a66b2e)'
 
 const CSS = `
 .aus-wrap{position:relative;display:block;width:100%;font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif)}
@@ -52,7 +55,7 @@ const CSS = `
   color:${NAVY};font-size:14px;font-family:inherit;text-align:left;cursor:pointer;line-height:1.3}
 .aus-wrap[data-size="sm"] .aus-trigger{min-height:32px;padding:5px 9px;font-size:13px}
 .aus-trigger:hover:not(:disabled){border-color:#9ca3af}
-.aus-trigger:focus-visible{outline:2px solid ${GOLD};outline-offset:1px}
+.aus-trigger:focus-visible{outline:2px solid ${FOCUS};outline-offset:1px}
 .aus-trigger:disabled{background:#f3f4f6;color:#9ca3af;cursor:not-allowed}
 .aus-trigger[data-invalid="true"]{border-color:#dc2626}
 .aus-trigger[aria-expanded="true"]{border-color:${GOLD}}
@@ -61,19 +64,19 @@ const CSS = `
 .aus-name{color:#6b7280}
 .aus-ph{color:#9ca3af}
 .aus-caret{flex-shrink:0;color:#6b7280;font-size:11px}
-.aus-flag{display:inline-block;padding:1px 7px;border-radius:9999px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;border:1px solid #f59e0b;white-space:nowrap}
+.aus-flag{display:inline-block;padding:1px 7px;border-radius:9999px;background:var(--av-warning-tint,#ffedd5);color:var(--av-warning-text,#9a3412);font-size:11px;font-weight:600;border:1px solid #fdba74;white-space:nowrap}
 .aus-was{color:#6b7280;font-size:12px;margin-left:6px}
 .aus-panel{position:fixed;z-index:10000;display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:12px;
-  box-shadow:0 8px 32px rgba(10,22,40,0.18);color:${NAVY};overflow:hidden;font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif)}
+  box-shadow:0 8px 32px rgba(11,42,61,0.18);color:${NAVY};overflow:hidden;font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif)}
 .aus-panel *{box-sizing:border-box}
 .aus-search{flex-shrink:0;padding:10px 10px 8px;border-bottom:1px solid #eef2f7}
 .aus-search input{width:100%;height:36px;padding:0 10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:inherit;color:${NAVY};outline:none;background:#fff}
-.aus-search input:focus{border-color:${GOLD};box-shadow:0 0 0 2px rgba(201,168,76,0.25)}
+.aus-search input:focus{border-color:${GOLD};box-shadow:0 0 0 2px rgba(209,164,80,0.25)}
 .aus-list{flex:1;min-height:0;overflow-y:auto;padding:4px 6px;overscroll-behavior:contain}
 .aus-group{padding:8px 8px 4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
 .aus-opt{display:flex;align-items:baseline;gap:8px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1.3}
 .aus-opt[data-active="true"]{background:#f3f6fb}
-.aus-opt[aria-selected="true"]{background:#eef3fc;box-shadow:inset 3px 0 0 ${GOLD}}
+.aus-opt[aria-selected="true"]{background:var(--av-surface-tint,#e6f8ff);box-shadow:inset 3px 0 0 ${GOLD}}
 .aus-opt .aus-oname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aus-ext{flex-shrink:0;font-size:10px;color:#6b7280;border:1px solid #d1d5db;border-radius:4px;padding:0 4px}
 .aus-none{font-style:italic;color:#6b7280}
@@ -82,11 +85,11 @@ const CSS = `
 .aus-def b{display:block;color:${NAVY};font-size:13px;margin-bottom:2px}
 .aus-def .aus-cat{color:#6b7280}
 .aus-foot{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-top:1px solid #eef2f7;font-size:12px;color:#6b7280}
-.aus-toggle{border:none;background:transparent;color:#1d4ed8;font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;font-family:inherit}
+.aus-toggle{border:none;background:transparent;color:var(--av-blue,#1e7ea0);font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;font-family:inherit}
 .aus-toggle:hover{text-decoration:underline}
-.aus-toggle:focus-visible{outline:2px solid ${GOLD};outline-offset:2px}
+.aus-toggle:focus-visible{outline:2px solid ${FOCUS};outline-offset:2px}
 .aus-label{cursor:help;border-bottom:1px dotted #9ca3af}
-.aus-label[data-needs="true"]{border-bottom-color:#f59e0b;color:#92400e}
+.aus-label[data-needs="true"]{border-bottom-color:#ea580c;color:var(--av-warning-text,#9a3412)}
 `
 
 // React 19 puts a <style href precedence> in the page head once, however many dropdowns and labels use it
