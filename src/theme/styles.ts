@@ -1,3 +1,5 @@
+import { DASHBOARD_CSS } from './dashboard-styles'
+
 // @comet/ui/theme — the AltaVue glass look (AO-2321).
 //
 // ONE central place for every colour, glow, border and shadow the glass look
@@ -52,7 +54,7 @@
 // and top-bar rules are unlayered on purpose: they are chrome, not something a
 // page should be able to restyle.
 
-export const THEME_CSS = `
+const BASE_CSS = `
 /* ===== Theme variables ===================================================== */
 :root,
 html[data-av-theme="light"] {
@@ -431,3 +433,6 @@ html .comet-sidebar .comet-nav-link[data-active="true"] svg { color: var(--av-go
   .av-btn::after { display: none; }
 }
 `
+
+// AO-2331 (v0.7.0): the dashboard look rides along with the rest of the theme, so every signed-in page already has it.
+export const THEME_CSS = BASE_CSS + DASHBOARD_CSS

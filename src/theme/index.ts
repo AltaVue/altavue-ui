@@ -10,8 +10,27 @@
 //   sizes: av-btn-sm, av-btn-xs, av-btn-lg, av-btn-icon
 //   av-chip (+ data-selected="true" or aria-pressed="true")
 //   av-filter-panel, av-page-wash
+//
+// AO-2331 (v0.7.0): the dashboard look. Components: DashboardShell, DashboardHeader, MetricGrid,
+// MetricCard, DashboardSplit, DashboardPanel, DashboardList, DashboardRow, BarRow, Sparkline,
+// DashboardNotice, DashboardEmpty (all below). Class av-dash-glow-gold = the gold glow for a header button.
 export { THEME_CSS } from './styles'
 export { SidebarPill } from './SidebarPill'
+export {
+  DashboardShell,
+  DashboardHeader,
+  MetricGrid,
+  MetricCard,
+  Sparkline,
+  DashboardSplit,
+  DashboardPanel,
+  DashboardList,
+  DashboardRow,
+  BarRow,
+  DashboardNotice,
+  DashboardEmpty,
+} from './dashboard'
+export type { DashboardTone, DashboardAccent, DashboardShellProps, MetricCardProps } from './dashboard'
 
 export type GlassButtonVariant = 'primary' | 'secondary' | 'dark' | 'danger' | 'danger-quiet'
 export type GlassButtonSize = 'default' | 'sm' | 'xs' | 'lg' | 'icon' | 'icon-sm' | 'icon-xs'
