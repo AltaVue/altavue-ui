@@ -5,16 +5,23 @@ import { DASHBOARD_CSS } from './dashboard-styles'
 // ONE central place for every colour, glow, border and shadow the glass look
 // uses. Components read these names; nothing types a colour in directly.
 //
-// Light / dark: the variables come in two sets. The light set below is the look
-// that ships today. The dark set is deliberately empty and is filled in by the
-// light/dark theme work (Epic AO-796). The app switches sets by setting ONE
-// attribute on <html>:  data-av-theme="light" | "dark". No component changes.
-// (The attribute is data-av-theme, not data-theme, because Estimation already
-// uses data-theme="glass" / "aurora" on its own screens.)
+// Light / dark: the variables come in two sets. The light set is the look that
+// has shipped since v0.6.1. The dark set was filled in at v0.8.0 (AO-798, Epic
+// AO-796). The app switches sets by setting ONE attribute on <html>:
+// data-av-theme="light" | "dark". No component changes. (The attribute is
+// data-av-theme, not data-theme, because Estimation already uses
+// data-theme="glass" / "aurora" on its own screens.) The Launcher sets it from
+// the person's Appearance choice (Light / Dark / Same as System, which is
+// settled into light or dark before it reaches this file).
 //
 // The sidebar and top bar are dark glass in BOTH themes, so their values live
-// in the "chrome" block and are not repeated in the dark set. Brand gold is the
-// same in both themes.
+// in the "chrome" block and are not repeated in the dark set. Brand gold, the
+// gold buttons and red delete buttons are the same in both themes.
+//
+// The dark set is checked by src/theme/contrast.test.ts, which reads the values
+// straight out of this file and fails `npm test` if any text pairing drops
+// below WCAG AA (4.5:1 for text, 3:1 for focus rings and graphics). Change a
+// dark colour and the test tells you at once if it is too faint.
 //
 // PALETTE (AO-2321 part 2, v0.6.1; approved by Michael 2 Dec 2026, full mapping
 // and rules in Jira AO-2325): Arctic Ice blue + Champagne Gold replace the old
@@ -43,6 +50,17 @@ import { DASHBOARD_CSS } from './dashboard-styles'
 //   navy on gold button 8.6 (top) / 6.3 (bottom) | navy on clear glass 14.9
 //   page text 14.2 | muted page text 6.1 | white on #1E7EA0 4.6 | white on #104E6F 9.0
 //   navy on #E6F8FF 13.6 | navy on cream 13.7 | white on warning 5.2 | white on red 5.2
+//
+// Dark set checked 10 Dec 2026 (v0.8.0, AO-798), measured by contrast.test.ts:
+//   page text on page 16.4 | on surface 13.6 | on raised panel 11.0 | on tinted panel 8.2
+//   muted text on page 9.3 | on surface 7.7 | on raised panel 6.2
+//   link #4DB6D6 on page 7.7 | on surface 6.4 | gold text on page 12.8 | on surface 10.6
+//   success text 9.3 | warning text 7.9 | quiet red text on page 6.5 | faint helper text 6.5
+//   clear-glass button text 12.5 | filter chip text 14.1 | navy on gold button 7.8 / 5.1
+//   focus ring (soft gold) on page 12.8 | on surface 10.6
+//   Known gaps, same red in both themes and unchanged: white on the lighter top edge of the
+//   red delete button (3.6 light, 4.0 dark; the lower half is 5.2 / 6.5), and the faint grey
+//   helper text in the top bar dropdowns in the LIGHT theme (3.5 on white, as before).
 //
 // Ships as plain CSS inside the package for the same reason as the top bar: an
 // app's Tailwind build only scans the app's own files. PlatformTopBar renders
@@ -77,12 +95,33 @@ html[data-av-theme="light"] {
   --av-warning-text: #9a3412;
   --av-focus-ring: #a66b2e;
 
+  /* tells the browser to draw its own controls and scrollbars in this theme */
+  color-scheme: light;
+
   /* page */
   --av-page-bg: #f6fafc;
   --av-page-text: #0b2a3d;
   --av-page-text-muted: #4a6274;
   --av-surface-strong: #ffffff;
+  --av-surface-raised: #ffffff;
   --av-surface-tint: #e6f8ff;
+  /* roles pages use instead of typing a colour (added v0.8.0): dividers and
+     outlines, text-box fill, links, and the green / red text and tints */
+  --av-border: rgba(11, 42, 61, 0.12);
+  --av-border-strong: rgba(11, 42, 61, 0.28);
+  --av-input-bg: #ffffff;
+  --av-link: #104e6f;
+  --av-success-text: #047857;
+  --av-success-tint: #d1fae5;
+  --av-danger-tint: #fee2e2;
+  /* top bar dropdown panels: outline, faint small text and row hover. These are
+     the colours the panels always used (the faint grey is 3.5:1 on white, below
+     the 4.5:1 bar; left as it was so the light look does not change, and listed
+     in contrast.test.ts as a known gap) */
+  --av-border-panel: #e2e8f0;
+  --av-text-faint: #888888;
+  --av-hover-bg: #f8f9fb;
+  --av-topbar-panel-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
   --av-wash-gold: rgba(209, 164, 80, 0.16);
   --av-wash-blue: rgba(30, 126, 160, 0.12);
   --av-backdrop: rgba(11, 42, 61, 0.45);
@@ -132,21 +171,69 @@ html[data-av-theme="light"] {
   --av-sweep: rgba(255, 255, 255, 0.45);
 }
 
-/* Dark theme — intentionally empty until the light/dark theme story (AO-800,
-   Epic AO-796). Nothing sets data-av-theme="dark" yet.
-   Worked out 2 Dec 2026 from the approved palette, to use when it is filled in
-   (recorded here, not switched on):
-     --av-page-bg #061923 (deeper than the sidebar, so the chrome still reads as a frame)
-     --av-surface-strong #0b2a3d   raised panels #0f3a52   tinted panels #104e6f
-     --av-page-text #e6f8ff   --av-page-text-muted #a3bfcc
-     --av-glass-fill-top rgba(255,255,255,0.10)  --av-glass-fill-bottom rgba(255,255,255,0.04)
-     --av-glass-border rgba(169,228,247,0.16)   --av-glass-text #e6f8ff
-     --av-chip-fill rgba(255,255,255,0.06)  --av-chip-text #e6f8ff
-     --av-wash-gold rgba(209,164,80,0.10)  --av-wash-blue rgba(77,182,214,0.10)
-     --av-backdrop rgba(2,10,16,0.60)   --av-focus-ring #f2d7a4
-     shadows: same shapes, rgba(0,0,0,0.35-0.45) instead of navy at 0.07-0.10
-   Brand gold, the gold buttons and red stay the same. */
+/* Dark theme (v0.8.0, AO-798). Only what differs from the light set is listed.
+   Page background is deeper than the sidebar (#0b2a3d) so the chrome still reads
+   as a frame around the page. Brand gold, the gold glass buttons, the red glass
+   buttons and the sidebar / top bar are the same as in the light set. Text that
+   was a dark brown or navy on light becomes soft gold or ice on dark. Every text
+   pairing here is checked by src/theme/contrast.test.ts. */
 html[data-av-theme="dark"] {
+  color-scheme: dark;
+
+  /* page */
+  --av-page-bg: #061923;
+  --av-page-text: #e6f8ff;
+  --av-page-text-muted: #a3bfcc;
+  --av-surface-strong: #0b2a3d;
+  --av-surface-raised: #0f3a52;
+  --av-surface-tint: #104e6f;
+  --av-border: rgba(169, 228, 247, 0.16);
+  --av-border-strong: rgba(169, 228, 247, 0.32);
+  --av-input-bg: #0b2a3d;
+  --av-link: #4db6d6;
+  --av-success-text: #34d399;
+  --av-success-tint: rgba(52, 211, 153, 0.14);
+  --av-danger-tint: rgba(248, 113, 113, 0.14);
+  --av-border-panel: rgba(169, 228, 247, 0.18);
+  --av-text-faint: #8fb0c0;
+  --av-hover-bg: rgba(255, 255, 255, 0.06);
+  --av-topbar-panel-shadow: 0 8px 28px rgba(0, 0, 0, 0.50);
+  --av-wash-gold: rgba(209, 164, 80, 0.10);
+  --av-wash-blue: rgba(77, 182, 214, 0.10);
+  --av-backdrop: rgba(2, 10, 16, 0.60);
+
+  /* brand text colours that were dark browns on light */
+  --av-gold-text: #f2d7a4;
+  --av-gold-text-strong: #fff5e1;
+  --av-warning-tint: rgba(251, 146, 60, 0.14);
+  --av-warning-text: #fb923c;
+  --av-focus-ring: #f2d7a4;
+
+  /* clear glass (secondary buttons) */
+  --av-glass-fill-top: rgba(255, 255, 255, 0.10);
+  --av-glass-fill-bottom: rgba(255, 255, 255, 0.04);
+  --av-glass-border: rgba(169, 228, 247, 0.16);
+  --av-glass-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --av-glass-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(209, 164, 80, 0.18);
+  --av-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --av-glass-text: #e6f8ff;
+  --av-glass-fallback: #0f3a52;
+
+  /* quiet delete button: lighter red so it reads on dark */
+  --av-danger-quiet-text: #f87171;
+  --av-danger-quiet-border: rgba(248, 113, 113, 0.40);
+  --av-danger-quiet-ring: 0 0 0 3px rgba(248, 113, 113, 0.18);
+
+  /* frosted panels and filter chips */
+  --av-panel-fill: rgba(255, 255, 255, 0.05);
+  --av-panel-border: rgba(169, 228, 247, 0.14);
+  --av-panel-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --av-chip-fill: rgba(255, 255, 255, 0.06);
+  --av-chip-border: rgba(169, 228, 247, 0.14);
+  --av-chip-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --av-chip-text: #e6f8ff;
+
+  --av-sweep: rgba(255, 255, 255, 0.12);
 }
 
 /* Chrome: sidebar, top bar and search. Dark glass in every theme. */

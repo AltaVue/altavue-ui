@@ -1,6 +1,6 @@
 // @comet/ui/theme — public entry point (AO-2321).
 //
-// THEME_CSS     the theme variables (light set + empty dark set) and the glass
+// THEME_CSS     the theme variables (light set + dark set, v0.8.0) and the glass
 //               classes. PlatformTopBar already renders it on every signed-in
 //               page, so apps do not need to load it themselves.
 // SidebarPill   the sliding highlight for the left sidebar.

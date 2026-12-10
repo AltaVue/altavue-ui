@@ -18,6 +18,7 @@ Contents:
    ribbon and the search box clears on a new page; v0.4.3: search hides results
    that open in a module the person cannot open)
 7. **`@comet/ui/units`** and **`@comet/ui/units/select`** — the one AltaVue unit list and its dropdown (AO-993) — v0.5.1
+8. **`@comet/ui/theme`** — the glass look: theme variables, buttons, chips, sidebar highlight (AO-2321), the dashboard look (AO-2331, v0.7.0) and the dark colour set (AO-798) — v0.8.0
 
 > **Import the tooltips from `@comet/ui/help`, not from `@comet/ui`.** The root
 > entry also carries the comment editor. In a webpack build, importing the root
@@ -427,12 +428,15 @@ renders it, so every signed-in page in all eight apps has it without any app
 loading it separately.
 
 **Light and dark.** The variables come in a light set (`:root` and
-`html[data-av-theme="light"]`) and an empty, clearly marked dark set
-(`html[data-av-theme="dark"]`). Switching themes later means filling in the
-dark set and setting `data-av-theme` on `<html>`; no component changes. The
-attribute is `data-av-theme` because Estimation already uses `data-theme` for
-its own screens. The sidebar, top bar and search are dark glass in both themes
-(the "chrome" block). Brand gold is the same in both.
+`html[data-av-theme="light"]`) and a dark set (`html[data-av-theme="dark"]`,
+filled in at v0.8.0 for AO-798). Setting `data-av-theme="light"` or `"dark"` on
+`<html>` switches every colour; no component changes. The dark set only lists
+what differs from light, so a name missing from it falls back to the light
+value. The attribute is `data-av-theme` because Estimation already uses
+`data-theme` for its own screens. The sidebar, top bar and search are dark glass
+in both themes (the "chrome" block). Brand gold, the gold buttons and the red
+delete buttons are the same in both. `src/theme/contrast.test.ts` reads both
+sets and fails `npm test` if a text pairing drops below WCAG AA.
 
 **Classes apps use** (styles come from `THEME_CSS`; button, chip and panel
 classes sit in Tailwind's `components` layer so a one-off utility on a single
@@ -464,7 +468,7 @@ approved palette: navy #0B2A3D, darker blue #104E6F, blue #1E7EA0, bright
 #4DB6D6, tints #A9E4F7 / #E6F8FF, gold #D1A450, gold hover #A66B2E, soft gold
 #F2D7A4, cream #FFF5E1, text-only browns #5C3311 / #2E1A05, orange warning
 #C2410C. The in-between shades, the colour rules, the contrast ratios and the
-proposed dark-theme values are written at the top of `src/theme/styles.ts`.
+contrast figures are written at the top of `src/theme/styles.ts`.
 
 New variables apps may use: `--av-blue-deep`, `--av-blue`, `--av-blue-bright`,
 `--av-blue-tint`, `--av-blue-tint-soft`, `--av-gold-hover`, `--av-cream`,
@@ -476,3 +480,24 @@ Also in v0.6.1: the sidebar fill comes from `--av-sidebar-bg` (overrides each
 app's typed navy), the keyboard focus ring on light pages is #A66B2E (the gold
 ring was 2.3:1), the top bar fits a phone screen (brand column drops to the
 logo under 641px), and the unit dropdown reads the theme colours.
+
+### v0.8.0 — the dark colour set (AO-798, Epic AO-796)
+
+The dark set of the theme variables is filled in: page `#061923`, surfaces
+`#0B2A3D` / `#0F3A52` / `#104E6F`, text `#E6F8FF`, muted text `#A3BFCC`, soft gold
+`#F2D7A4` for gold text and the focus ring, `#4DB6D6` for links. Nothing is shown
+in dark until an app sets `data-av-theme="dark"` on `<html>`; the Launcher does
+this from the person's Appearance choice, and the other modules follow in AO-799
+and AO-800.
+
+New role variables (both themes): `--av-surface-raised`, `--av-border`,
+`--av-border-strong`, `--av-input-bg`, `--av-link`, `--av-success-text`,
+`--av-success-tint`, `--av-danger-tint`, `--av-border-panel`, `--av-text-faint`,
+`--av-hover-bg`, `--av-topbar-panel-shadow`. Pages use these instead of typing a
+colour. The top bar dropdown panels now read the last five (they used fixed light
+greys); the light look is unchanged. `color-scheme` is set per theme so the
+browser's own controls and scrollbars match.
+
+Modules to retest after adopting v0.8.0 (all eight): Launcher, Vantage, Scope,
+Estimation, Agile, Time, Scheduler, Stakeholders. In light nothing should look
+different; open the top bar's app menu and avatar menu in light to confirm.
