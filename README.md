@@ -18,7 +18,8 @@ Contents:
    ribbon and the search box clears on a new page; v0.4.3: search hides results
    that open in a module the person cannot open)
 7. **`@comet/ui/units`** and **`@comet/ui/units/select`** — the one AltaVue unit list and its dropdown (AO-993) — v0.5.1
-8. **`@comet/ui/theme`** — the glass look: theme variables, buttons, chips, sidebar highlight (AO-2321), the dashboard look (AO-2331, v0.7.0) and the dark colour set (AO-798) — v0.8.0
+8. **`@comet/ui/theme`** — the glass look: theme variables, buttons, chips, sidebar highlight (AO-2321), the dashboard look (AO-2331, v0.7.0), the dark colour set (AO-798, v0.8.0), and chart colours plus print-forces-Light (AO-799, v0.9.0) — v0.9.0
+9. **`@comet/ui/appearance`** — the Appearance kit: start-up script, cookie helpers and the sync component, moved out of the Launcher (AO-799) — v0.9.0
 
 > **Import the tooltips from `@comet/ui/help`, not from `@comet/ui`.** The root
 > entry also carries the comment editor. In a webpack build, importing the root
@@ -501,3 +502,30 @@ browser's own controls and scrollbars match.
 Modules to retest after adopting v0.8.0 (all eight): Launcher, Vantage, Scope,
 Estimation, Agile, Time, Scheduler, Stakeholders. In light nothing should look
 different; open the top bar's app menu and avatar menu in light to confirm.
+
+### v0.9.0 — the shared Appearance kit, chart colours, print (AO-799, Epic AO-796)
+
+**New entry point `@comet/ui/appearance`.** The pieces the Launcher built for AO-798 now live
+here so every module wires Appearance in the same way: `THEME_BOOT_SCRIPT` (the tiny script that
+sets Light or Dark before the page paints; byte-for-byte the Launcher's), the cookie helpers
+(`saveThemeChoice`, `readThemeCookie`, `parseThemeChoice` and friends), and `<ThemeSync>`, which
+keeps the screen in step with the saved choice (database wins, re-checks when the tab regains
+focus, follows the computer's own Light/Dark setting live in System mode). Each app supplies two
+small lookups, who is signed in and what theme is saved for them, so the kit never touches an app's
+database code. `APPEARANCE_ENABLED` (Dev only until AO-800) stays in each app on purpose.
+
+**Print always prints Light.** The dark colour set is now inside `@media screen`, so printing and
+PDF export ignore Dark. A test fails if a dark rule is ever written outside it. The dashboard
+look follows Appearance on screen only; `data-tone="dark"` panels stay dark by design.
+
+**Chart colours.** New roles in both sets: `--av-chart-label`, `-axis`, `-grid`, `-tooltip-bg`,
+`-tooltip-border`, `-tooltip-text` and six series colours `--av-chart-series-1..6`. Helpers
+`chartVar(role)` and `chartSeries(n)` come from `@comet/ui/theme`. Contrast tests cover them.
+
+**Tools for converting a module** (in `tools/theme/`, not shipped to apps): a colour counter, and a
+proof tool that shows every changed line still has the same Light colour. See
+`docs/THEME-RECIPE.md`.
+
+Modules to retest after adopting v0.9.0 (all eight): Launcher, Vantage, Scope, Estimation,
+Agile, Time, Scheduler, Stakeholders. In Light nothing should look different. Only the Launcher
+uses `@comet/ui/appearance` at this version.

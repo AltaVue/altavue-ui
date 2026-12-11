@@ -169,6 +169,23 @@ html[data-av-theme="light"] {
 
   /* light sweep across a button on hover */
   --av-sweep: rgba(255, 255, 255, 0.45);
+
+  /* chart roles (added v0.9.0, AO-799): axis, grid, labels, tooltip and six series colours, so a
+     chart can follow the theme. Light values are on white or the page; every series is 3:1 or
+     better against the surfaces it sits on, checked by contrast.test.ts. Use chartVar() and
+     chartSeries() from @comet/ui/theme; never type a chart colour. */
+  --av-chart-label: #4a6274;
+  --av-chart-axis: #6f8798;
+  --av-chart-grid: rgba(11, 42, 61, 0.10);
+  --av-chart-tooltip-bg: #ffffff;
+  --av-chart-tooltip-border: rgba(11, 42, 61, 0.18);
+  --av-chart-tooltip-text: #0b2a3d;
+  --av-chart-series-1: #1e7ea0;
+  --av-chart-series-2: #a66b2e;
+  --av-chart-series-3: #047857;
+  --av-chart-series-4: #c2410c;
+  --av-chart-series-5: #64748b;
+  --av-chart-series-6: #104e6f;
 }
 
 /* Dark theme (v0.8.0, AO-798). Only what differs from the light set is listed.
@@ -176,64 +193,85 @@ html[data-av-theme="light"] {
    as a frame around the page. Brand gold, the gold glass buttons, the red glass
    buttons and the sidebar / top bar are the same as in the light set. Text that
    was a dark brown or navy on light becomes soft gold or ice on dark. Every text
-   pairing here is checked by src/theme/contrast.test.ts. */
-html[data-av-theme="dark"] {
-  color-scheme: dark;
+   pairing here is checked by src/theme/contrast.test.ts.
 
-  /* page */
-  --av-page-bg: #061923;
-  --av-page-text: #e6f8ff;
-  --av-page-text-muted: #a3bfcc;
-  --av-surface-strong: #0b2a3d;
-  --av-surface-raised: #0f3a52;
-  --av-surface-tint: #104e6f;
-  --av-border: rgba(169, 228, 247, 0.16);
-  --av-border-strong: rgba(169, 228, 247, 0.32);
-  --av-input-bg: #0b2a3d;
-  --av-link: #4db6d6;
-  --av-success-text: #34d399;
-  --av-success-tint: rgba(52, 211, 153, 0.14);
-  --av-danger-tint: rgba(248, 113, 113, 0.14);
-  --av-border-panel: rgba(169, 228, 247, 0.18);
-  --av-text-faint: #8fb0c0;
-  --av-hover-bg: rgba(255, 255, 255, 0.06);
-  --av-topbar-panel-shadow: 0 8px 28px rgba(0, 0, 0, 0.50);
-  --av-wash-gold: rgba(209, 164, 80, 0.10);
-  --av-wash-blue: rgba(77, 182, 214, 0.10);
-  --av-backdrop: rgba(2, 10, 16, 0.60);
+   AO-799: the whole dark set sits inside @media screen, so anything printed or saved
+   as a PDF is always drawn with the light set, whatever the person's Appearance is
+   (ink on dark panels is unreadable on paper). src/theme/print.test.ts fails the
+   build if a dark rule is ever added outside @media screen. */
+@media screen {
+  html[data-av-theme="dark"] {
+    color-scheme: dark;
 
-  /* brand text colours that were dark browns on light */
-  --av-gold-text: #f2d7a4;
-  --av-gold-text-strong: #fff5e1;
-  --av-warning-tint: rgba(251, 146, 60, 0.14);
-  --av-warning-text: #fb923c;
-  --av-focus-ring: #f2d7a4;
+    /* page */
+    --av-page-bg: #061923;
+    --av-page-text: #e6f8ff;
+    --av-page-text-muted: #a3bfcc;
+    --av-surface-strong: #0b2a3d;
+    --av-surface-raised: #0f3a52;
+    --av-surface-tint: #104e6f;
+    --av-border: rgba(169, 228, 247, 0.16);
+    --av-border-strong: rgba(169, 228, 247, 0.32);
+    --av-input-bg: #0b2a3d;
+    --av-link: #4db6d6;
+    --av-success-text: #34d399;
+    --av-success-tint: rgba(52, 211, 153, 0.14);
+    --av-danger-tint: rgba(248, 113, 113, 0.14);
+    --av-border-panel: rgba(169, 228, 247, 0.18);
+    --av-text-faint: #8fb0c0;
+    --av-hover-bg: rgba(255, 255, 255, 0.06);
+    --av-topbar-panel-shadow: 0 8px 28px rgba(0, 0, 0, 0.50);
+    --av-wash-gold: rgba(209, 164, 80, 0.10);
+    --av-wash-blue: rgba(77, 182, 214, 0.10);
+    --av-backdrop: rgba(2, 10, 16, 0.60);
 
-  /* clear glass (secondary buttons) */
-  --av-glass-fill-top: rgba(255, 255, 255, 0.10);
-  --av-glass-fill-bottom: rgba(255, 255, 255, 0.04);
-  --av-glass-border: rgba(169, 228, 247, 0.16);
-  --av-glass-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  --av-glass-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(209, 164, 80, 0.18);
-  --av-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  --av-glass-text: #e6f8ff;
-  --av-glass-fallback: #0f3a52;
+    /* brand text colours that were dark browns on light */
+    --av-gold-text: #f2d7a4;
+    --av-gold-text-strong: #fff5e1;
+    --av-warning-tint: rgba(251, 146, 60, 0.14);
+    --av-warning-text: #fb923c;
+    --av-focus-ring: #f2d7a4;
 
-  /* quiet delete button: lighter red so it reads on dark */
-  --av-danger-quiet-text: #f87171;
-  --av-danger-quiet-border: rgba(248, 113, 113, 0.40);
-  --av-danger-quiet-ring: 0 0 0 3px rgba(248, 113, 113, 0.18);
+    /* clear glass (secondary buttons) */
+    --av-glass-fill-top: rgba(255, 255, 255, 0.10);
+    --av-glass-fill-bottom: rgba(255, 255, 255, 0.04);
+    --av-glass-border: rgba(169, 228, 247, 0.16);
+    --av-glass-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --av-glass-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(209, 164, 80, 0.18);
+    --av-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --av-glass-text: #e6f8ff;
+    --av-glass-fallback: #0f3a52;
 
-  /* frosted panels and filter chips */
-  --av-panel-fill: rgba(255, 255, 255, 0.05);
-  --av-panel-border: rgba(169, 228, 247, 0.14);
-  --av-panel-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-  --av-chip-fill: rgba(255, 255, 255, 0.06);
-  --av-chip-border: rgba(169, 228, 247, 0.14);
-  --av-chip-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --av-chip-text: #e6f8ff;
+    /* quiet delete button: lighter red so it reads on dark */
+    --av-danger-quiet-text: #f87171;
+    --av-danger-quiet-border: rgba(248, 113, 113, 0.40);
+    --av-danger-quiet-ring: 0 0 0 3px rgba(248, 113, 113, 0.18);
 
-  --av-sweep: rgba(255, 255, 255, 0.12);
+    /* frosted panels and filter chips */
+    --av-panel-fill: rgba(255, 255, 255, 0.05);
+    --av-panel-border: rgba(169, 228, 247, 0.14);
+    --av-panel-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    --av-chip-fill: rgba(255, 255, 255, 0.06);
+    --av-chip-border: rgba(169, 228, 247, 0.14);
+    --av-chip-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --av-chip-text: #e6f8ff;
+
+    --av-sweep: rgba(255, 255, 255, 0.12);
+
+    /* chart roles on dark (see the light set for what they are) */
+    --av-chart-label: #a3bfcc;
+    --av-chart-axis: #6f93a6;
+    --av-chart-grid: rgba(169, 228, 247, 0.14);
+    --av-chart-tooltip-bg: #0f3a52;
+    --av-chart-tooltip-border: rgba(169, 228, 247, 0.28);
+    --av-chart-tooltip-text: #e6f8ff;
+    --av-chart-series-1: #4db6d6;
+    --av-chart-series-2: #d1a450;
+    --av-chart-series-3: #34d399;
+    --av-chart-series-4: #fb923c;
+    --av-chart-series-5: #94a3b8;
+    --av-chart-series-6: #a9e4f7;
+  }
 }
 
 /* Chrome: sidebar, top bar and search. Dark glass in every theme. */

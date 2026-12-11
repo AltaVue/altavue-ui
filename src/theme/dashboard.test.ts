@@ -11,7 +11,8 @@ assert.ok(THEME_CSS.includes('.av-dash-card'), 'THEME_CSS does not include the d
 
 // 3. Light and dark sets define exactly the same --av-dash-* names (so switching sets can never leave a hole).
 function names(block: string): string[] {
-  return [...block.matchAll(/(--av-dash-[a-z0-9-]+)\s*:/g)].map((m) => m[1]).sort()
+  // Each name once: since AO-799 the dark values are written twice (always-dark, and auto-on-screen-only).
+  return [...new Set([...block.matchAll(/(--av-dash-[a-z0-9-]+)\s*:/g)].map((m) => m[1]))].sort()
 }
 const lightStart = DASHBOARD_CSS.indexOf('.av-dash {')
 const darkStart = DASHBOARD_CSS.indexOf('.av-dash[data-tone="dark"]')

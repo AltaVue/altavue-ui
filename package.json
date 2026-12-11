@@ -1,8 +1,8 @@
 {
   "name": "@comet/ui",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
-  "description": "Shared internal code for the AltaVue platform — the field-level tooltip help system and the comments and @mentions components (root entry), plus entry points that load nothing else: @comet/ui/help (tooltips alone), @comet/ui/dates (AO-2012), @comet/ui/finance (AO-1999), @comet/ui/topbar (THE platform top bar, AO-2063) @comet/ui/verify (the build-time top-bar drift check, AO-2063), @comet/ui/units (the one AltaVue unit list as plain logic, AO-993), @comet/ui/units/select (its dropdown and hover label, AO-993) and @comet/ui/theme (the glass look: theme variables, glass button and chip classes, the sliding sidebar highlight, AO-2321, the dashboard look and its pieces, AO-2331, and the dark colour set, AO-798).",
+  "description": "Shared internal code for the AltaVue platform — the field-level tooltip help system and the comments and @mentions components (root entry), plus entry points that load nothing else: @comet/ui/help (tooltips alone), @comet/ui/dates (AO-2012), @comet/ui/finance (AO-1999), @comet/ui/topbar (THE platform top bar, AO-2063) @comet/ui/verify (the build-time top-bar drift check, AO-2063), @comet/ui/units (the one AltaVue unit list as plain logic, AO-993), @comet/ui/units/select (its dropdown and hover label, AO-993) @comet/ui/theme (the glass look: theme variables, glass button and chip classes, the sliding sidebar highlight, AO-2321, the dashboard look and its pieces, AO-2331, the dark colour set, AO-798, and print-is-always-light plus chart colour roles, AO-799) and @comet/ui/appearance (the shared Light / Dark / Same as System kit: rules, start-up script, cookie helpers and ThemeSync, AO-799).",
   "license": "UNLICENSED",
   "type": "module",
   "main": "./src/index.ts",
@@ -17,6 +17,7 @@
     "./units": "./src/units/index.ts",
     "./units/select": "./src/units/select.tsx",
     "./theme": "./src/theme/index.ts",
+    "./appearance": "./src/appearance/index.ts",
     "./verify": {
       "types": "./bin/verify.d.mts",
       "default": "./bin/verify.mjs"
@@ -33,7 +34,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "tsx src/comments/doc.test.ts && tsx src/dates/dates.test.ts && tsx src/finance/finance.test.ts && tsx src/topbar/topbar.test.ts && tsx src/units/units.test.ts && tsx src/theme/dashboard.test.ts && tsx src/theme/contrast.test.ts && node bin/verify.test.mjs"
+    "test": "tsx src/comments/doc.test.ts && tsx src/dates/dates.test.ts && tsx src/finance/finance.test.ts && tsx src/topbar/topbar.test.ts && tsx src/units/units.test.ts && tsx src/theme/dashboard.test.ts && tsx src/theme/contrast.test.ts && tsx src/theme/print.test.ts && tsx src/appearance/appearance.test.ts && node tools/theme/tools.test.mjs && node bin/verify.test.mjs"
   },
   "peerDependencies": {
     "react": ">=19",

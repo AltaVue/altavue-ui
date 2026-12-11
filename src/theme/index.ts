@@ -11,11 +11,16 @@
 //   av-chip (+ data-selected="true" or aria-pressed="true")
 //   av-filter-panel, av-page-wash
 //
+// AO-799 (v0.9.0): chartVar('axis' | 'grid' | 'label' | 'tooltip-bg' | 'tooltip-border' | 'tooltip-text') and
+// chartSeries(n) name the chart colour roles (they follow Light / Dark; print is always Light).
+//
 // AO-2331 (v0.7.0): the dashboard look. Components: DashboardShell, DashboardHeader, MetricGrid,
 // MetricCard, DashboardSplit, DashboardPanel, DashboardList, DashboardRow, BarRow, Sparkline,
 // DashboardNotice, DashboardEmpty (all below). Class av-dash-glow-gold = the gold glow for a header button.
 export { THEME_CSS } from './styles'
 export { SidebarPill } from './SidebarPill'
+export { chartVar, chartSeries, CHART_SERIES_COUNT } from './charts'
+export type { ChartRole } from './charts'
 export {
   DashboardShell,
   DashboardHeader,

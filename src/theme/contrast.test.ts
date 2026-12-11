@@ -136,8 +136,50 @@ for (const v of Object.values(darkOnly)) {
   assert.ok(!(b > g + 20 && r > g + 20), `${v} looks purple`)
 }
 
+
+// AO-799: chart roles. Series need 3:1 against every surface a chart can sit on (graphics, WCAG 1.4.11);
+// labels and tooltip text need 4.5:1; the axis line needs 3:1; the grid is deliberately faint (it must
+// stay visible, 1.2:1 or more, but quieter than the data). The dark set must define every chart role.
+const CHART_ROLES = ['label', 'axis', 'grid', 'tooltip-bg', 'tooltip-border', 'tooltip-text', 'series-1', 'series-2', 'series-3', 'series-4', 'series-5', 'series-6']
+for (const r of CHART_ROLES) {
+  assert.ok(`--av-chart-${r}` in root, `--av-chart-${r} is missing from the light set`)
+  assert.ok(`--av-chart-${r}` in darkOnly, `--av-chart-${r} is missing from the dark set (a chart would keep its light colour)`)
+}
+function runCharts(name: string, set: Record<string, string>) {
+  const px = (key: string, under: RGB): RGB => over(parse(set[key]), under)
+  const page = px('--av-page-bg', [255, 255, 255])
+  const surface = px('--av-surface-strong', page)
+  const raised = px('--av-surface-raised', page)
+  const tipBg = px('--av-chart-tooltip-bg', page)
+  const failures: string[] = []
+  const lines: string[] = []
+  const need = (label: string, fg: RGB, bg: RGB, min: number) => {
+    const r = ratio(fg, bg)
+    lines.push(`${label} ${r.toFixed(1)}`)
+    if (r < min) failures.push(`${name}: ${label} is ${r.toFixed(2)}:1, needs ${min}:1`)
+  }
+  for (const [surfName, surf] of [['page', page], ['surface', surface], ['raised panel', raised]] as Array<[string, RGB]>) {
+    need(`chart label on ${surfName}`, px('--av-chart-label', surf), surf, 4.5)
+    need(`chart axis on ${surfName}`, px('--av-chart-axis', surf), surf, 3.0)
+    for (let n = 1; n <= 6; n++) need(`chart series ${n} on ${surfName}`, px(`--av-chart-series-${n}`, surf), surf, 3.0)
+    const grid = ratio(px('--av-chart-grid', surf), surf)
+    lines.push(`chart grid on ${surfName} ${grid.toFixed(2)}`)
+    if (grid < 1.2) failures.push(`${name}: chart grid on ${surfName} is ${grid.toFixed(2)}:1, too faint to see (needs 1.2:1)`)
+  }
+  need('chart tooltip text on tooltip', px('--av-chart-tooltip-text', tipBg), tipBg, 4.5)
+  // No two series may be the same colour.
+  const series = [1, 2, 3, 4, 5, 6].map((n) => set[`--av-chart-series-${n}`].toLowerCase())
+  if (new Set(series).size !== series.length) failures.push(`${name}: two chart series share a colour`)
+  assert.deepEqual(failures, [], failures.join('\n'))
+  return lines
+}
+const lightChartLines = runCharts('light chart', root)
+const darkChartLines = runCharts('dark chart', { ...root, ...darkOnly })
+
 if (process.argv.includes('--print')) {
   console.log('LIGHT\n' + lightLines.join('\n'))
   console.log('\nDARK\n' + darkLines.join('\n'))
+  console.log('\nCHARTS LIGHT\n' + lightChartLines.join('\n'))
+  console.log('\nCHARTS DARK\n' + darkChartLines.join('\n'))
 }
 console.log('contrast.test.ts: light and dark colour sets pass')

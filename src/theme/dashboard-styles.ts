@@ -14,11 +14,44 @@
 // A dashboard picks its set with data-tone on .av-dash:
 //   "dark"  (default today)  always the dark set
 //   "light"                  always the light set
-//   "auto"                   follows <html data-av-theme="dark|light"> (what AO-800 will use)
+//   "auto"                   follows <html data-av-theme="dark|light"> on screen, always light in print (what AO-800 will use)
 // No app types a dashboard colour and no app uses a .dark class.
 //
 // Colour rules (AO-2325) still apply: gold text on white is --av-gold-text,
 // never --av-gold; the browns are text only; red stays red; no purple.
+
+// The dark colours of a dashboard, written once and used by both the always-dark and the auto rule below.
+const DASH_DARK_VARS = `
+  --av-dash-bg: var(--av-navy-deep);
+  --av-dash-text: var(--av-blue-tint-soft);
+  --av-dash-muted: #9aa8c8;
+  --av-dash-glass-bg: rgba(255, 255, 255, 0.045);
+  --av-dash-glass-border: rgba(255, 255, 255, 0.09);
+  --av-dash-glass-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.55);
+  --av-dash-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --av-dash-glass-fallback: #0f3a52;
+  --av-dash-divider: rgba(255, 255, 255, 0.10);
+  --av-dash-row-divider: rgba(255, 255, 255, 0.06);
+  --av-dash-row-hover: rgba(255, 255, 255, 0.04);
+  --av-dash-track: rgba(255, 255, 255, 0.10);
+  --av-dash-chip-fill: rgba(255, 255, 255, 0.06);
+  --av-dash-focus: var(--av-dark-focus-ring);
+  --av-dash-link: var(--av-blue-bright);
+  --av-dash-aurora-1: 26%;
+  --av-dash-aurora-2: 22%;
+  --av-dash-aurora-3: 16%;
+  --av-dash-aurora-4: 14%;
+  --av-dash-drift-opacity: 0.9;
+  --av-dash-c-blue: var(--av-blue-bright);
+  --av-dash-c-warning: var(--av-warning);
+  --av-dash-c-gold: var(--av-gold);
+  --av-dash-c-tint: var(--av-blue-tint);
+  --av-dash-c-success: #34d399;
+  --av-dash-c-danger: #f87171;
+  --av-dash-t-warning: #fb923c;
+  --av-dash-t-success: #34d399;
+  --av-dash-t-danger: #f87171;
+`
 
 export const DASHBOARD_CSS = `
 /* ===== Dashboard: variables ================================================ */
@@ -56,38 +89,14 @@ export const DASHBOARD_CSS = `
   --av-dash-t-danger: #b91c1c;
 }
 
-/* Dark set: Scope's dashboard, value for value. */
-.av-dash[data-tone="dark"],
-html[data-av-theme="dark"] .av-dash[data-tone="auto"] {
-  --av-dash-bg: var(--av-navy-deep);
-  --av-dash-text: var(--av-blue-tint-soft);
-  --av-dash-muted: #9aa8c8;
-  --av-dash-glass-bg: rgba(255, 255, 255, 0.045);
-  --av-dash-glass-border: rgba(255, 255, 255, 0.09);
-  --av-dash-glass-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.55);
-  --av-dash-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --av-dash-glass-fallback: #0f3a52;
-  --av-dash-divider: rgba(255, 255, 255, 0.10);
-  --av-dash-row-divider: rgba(255, 255, 255, 0.06);
-  --av-dash-row-hover: rgba(255, 255, 255, 0.04);
-  --av-dash-track: rgba(255, 255, 255, 0.10);
-  --av-dash-chip-fill: rgba(255, 255, 255, 0.06);
-  --av-dash-focus: var(--av-dark-focus-ring);
-  --av-dash-link: var(--av-blue-bright);
-  --av-dash-aurora-1: 26%;
-  --av-dash-aurora-2: 22%;
-  --av-dash-aurora-3: 16%;
-  --av-dash-aurora-4: 14%;
-  --av-dash-drift-opacity: 0.9;
-  --av-dash-c-blue: var(--av-blue-bright);
-  --av-dash-c-warning: var(--av-warning);
-  --av-dash-c-gold: var(--av-gold);
-  --av-dash-c-tint: var(--av-blue-tint);
-  --av-dash-c-success: #34d399;
-  --av-dash-c-danger: #f87171;
-  --av-dash-t-warning: #fb923c;
-  --av-dash-t-success: #34d399;
-  --av-dash-t-danger: #f87171;
+/* Dark set: Scope's dashboard, value for value. "dark" is always dark. "auto" follows the person's
+   Appearance, and (AO-799) only on screen: printed or saved as a PDF, an "auto" dashboard is light. */
+.av-dash[data-tone="dark"] {${DASH_DARK_VARS}
+}
+
+@media screen {
+  html[data-av-theme="dark"] .av-dash[data-tone="auto"] {${DASH_DARK_VARS}
+  }
 }
 
 @layer components {
