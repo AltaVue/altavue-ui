@@ -37,11 +37,11 @@ This is the one workflow. It is the same for every story in every repo that has 
 1. All work is built and committed on `dev`. Check the branch before the first commit of the session with `git rev-parse --abbrev-ref HEAD`. If it is not `dev`, stop and tell Michael. Never commit to `staging` or `main`.
 2. Michael pushes. Confirm a green build.
 3. Smoke tests run on Dev. They must pass.
-4. Security review runs next. It must come back clean.
-5. Only after both pass, promote to Staging. Customer-facing changes get day-in-the-life (DITL) testing on Staging.
-6. Only after DITL passes (or Staging is confirmed good for changes that need no DITL), promote to Production.
+4. Only after they pass, promote to Staging (Jira: Promote to Staging, which moves the card to Testing). Customer-facing changes get day-in-the-life (DITL) testing on Staging.
+5. Only after Staging testing passes (Jira: Testing Passed, which moves the card to Security Review), the security review runs. It must come back clean. A dirty review stops everything until it is resolved.
+6. Only after the security review is clean, and documentation is done, promote to Production.
 
-If anything fails at any step, the work goes back to `dev`. The fix is made on `dev` and the path restarts at smoke tests. It never resumes midway. In Jira, a failed prompt or test returns the card to Design, and a failed security review returns it to Start Prompt.
+If anything fails at any step, the work goes back to `dev`. The fix is made on `dev` and the path restarts at smoke tests. It never resumes midway. In Jira, a failed test (Testing Failed) or a failed security review returns the card to Planning.
 
 Do not promote ahead of this path, even if asked. State the risk once, clearly, and let Michael decide. Do not silently comply and do not silently refuse. Explain, then carry out his call. Promotion is done with the altavue-promote skill and `altavue-ops/scripts/promote/Promote-Story.ps1`. Never hand-write per-story promote, apply or rollback scripts.
 
@@ -71,9 +71,9 @@ Bundle by default: related changes go in one Story with checkboxes, and if you a
 
 ## Jira
 
-Workflow: To Do, Design, Start Prompt, In Progress, Testing, Security Review, Documentation, Done. Reopening Done goes to Design. Read the available transitions from Jira rather than working from memory.
+Workflow: To Do, Planning, Development, Testing, Security Review, Documentation, Done. The moves are named Build Prompt (To Do to Planning), Plan Approved (Planning to Development), Promote to Staging (Development to Testing), Testing Passed (Testing to Security Review), and Testing Failed (back to Planning). Reopening Done goes to Planning. Closed and Redundant or Not Needed are for cards that will not be built. Read the available transitions from Jira rather than working from memory, because the workflow has changed before.
 
-Every Story has an Epic, so look for an existing similar Epic first. On every update set status, labels, time logged and horizon. Assign a card to Michael when he asks you to work it. Link related and blocking cards. Keep comments short, and always leave a closing comment when marking Done. Sub-tasks are always Smoke Tests and Security Review. Never create a "Promote to Production" sub-task. Promotion is recorded as a comment on the parent Story with commit messages and outcome.
+Every Story has an Epic, so look for an existing similar Epic first. On every update set status, labels, time logged and horizon. Assign a card to Michael when he asks you to work it. Link related and blocking cards. Keep comments short, and always leave a closing comment when marking Done. Do not create sub-tasks. Smoke Tests and Security Review are checklist items in the Story description, ticked off as they pass. Never create a "Promote to Production" item. Promotion is recorded as a comment on the parent Story with commit messages and outcome.
 
 Anything customer-facing gets a Portal KB article. Backend-only work gets a Confluence page. Confluence holds durable reference only. The Portal KB holds customer-facing material only.
 
