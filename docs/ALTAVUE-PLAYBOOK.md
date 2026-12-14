@@ -117,7 +117,7 @@ If a task conflicts with one of these, stop and flag it. Do not resolve the conf
 
 ## Git and terminal (PowerShell on Windows)
 
-Every commit message starts with the Story ID, for example `AO-1234 - description`. Use `--no-edit` on every merge and `$LASTEXITCODE` checks instead of chaining. Every command block defines its own variables.
+Every commit message starts with the Story ID, for example `AO-1234 - description`. Admin housekeeping with no Jira card uses `OPS - ` in place of a Story ID. Use `--no-edit` on every merge and `$LASTEXITCODE` checks instead of chaining. Every command block defines its own variables.
 
 Print a green sentence on success and a red sentence on failure, because Michael reads the colors. Give the read-only version first, showing what would change, before any command that changes something. Put the list of folders and environments at the top of every loop and say whether customers will see the result. Writing loops stop on the first error and print a summary of what happened. Before any risky or multi-step command, explain in plain terms what it does, what could go wrong and how to undo it, then wait for his go-ahead. Michael runs everything. Anything he would repeat across repos becomes one scripted command, saved in `altavue-ops/scripts/`.
 
@@ -132,6 +132,14 @@ Guard security actively. Construction financial and project data is sensitive, a
 ## Documentation
 
 One home per document. `AltaVue-Current-State.md` in `altavue-ops` is the single status document. Update it in place, never copy it. Keep one rolling log per Epic. At the end of a session, write a one-page handoff from `altavue-ops/templates/Session-Handoff-Template.md`.
+
+## Keeping the repo organized
+
+`altavue-ops` stays organized by one rule: `scripts/` holds open stories and general tools only. Each story gets one folder named `AO-####-kit` (uppercase), and nothing for a story sits loose in `scripts/`. When a story is Done in Jira, its folder moves to `archive/scripts/` with `git mv`, after a reference check: search for the old path, and move it only if no script, release-tool story file, runbook or playbook names it. Files that find things by "up one folder" paths, or that name their own location, stay where they are, because moving them breaks them. Never edit the wording inside a finished story's scripts to make a move work.
+
+Personal or one-off files do not belong in the repo. Keep scratch work in `_transfer/` (git ignores it) and clear it out when the story closes. Never delete a tracked file without Michael approving the specific list first, and tell him before touching anything git does not track, because git cannot bring it back.
+
+Run a housekeeping check monthly: look for finished stories still in `scripts/`, empty folders, and anything marked superseded, then archive or list it for Michael's approval.
 
 ## Judgment
 
