@@ -114,6 +114,7 @@ If a task conflicts with one of these, stop and flag it. Do not resolve the conf
 3. **Portal links are always hard-coded** to `https://portal.altavue-app.com`, never wrapped in `toEnvUrl`. The Portal has no staging or dev equivalent.
 4. **Every field gets a quality tooltip.**
 5. **Every commit hands off with a Commit Summary block:** a short summary line, a bullet description of what changed and why, and the Jira reference. Every time.
+6. **UI colors are Arctic Ice blue and Champagne Gold only.** The old navy-and-gold look is retired for AltaVue (the palette went live on all eight apps on 3 Dec 2026; see `AltaVue-Current-State.md` and the palette header in `@comet/ui` `src/theme/styles.ts`). Any new or changed screen takes its colors from the shared palette variables (`--av-*`, or the app's `--brand-*` token file), never from typed-in hex values. No purple, indigo or violet anywhere. Gold is never used as text on white (use the text-only gold brown). Warnings are orange, and red is only for delete.
 
 ## Git and terminal (PowerShell on Windows)
 
